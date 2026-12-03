@@ -3,9 +3,9 @@
 **One-liner:** Paste a Solana token address and get a plain-English safety check — liquidity, pool age, print & freeze powers, holder concentration and sell pressure — before you swap.
 
 **Links**
-- Live app: *(paste the deployed URL here — Vercel import, see README “Deploy it”)*
+- Live app: https://before-you-buy-amber.vercel.app
 - GitHub: https://github.com/riswandi98/before-you-buy
-- Demo video (1:57, narrated): *(paste the YouTube/Loom link here — file: `demo.mp4`)*
+- Demo video (1:57, narrated): https://youtu.be/CN3WYr8NYio
 
 ---
 
