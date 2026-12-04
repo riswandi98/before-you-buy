@@ -60,6 +60,9 @@
   .check .value { margin-left: auto; font-size: 13.5px; color: var(--muted); font-family: ui-monospace, Menlo, monospace; }
   .check h3 { font-size: 17.5px; margin: 3px 0 4px; }
   .check p { color: var(--muted); font-size: 14.5px; }
+  .poolinfo { margin-top: 14px; background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 13px 17px; font-size: 13.5px; color: var(--muted); word-break: break-all; }
+  .poolinfo b { color: var(--text); }
+  .poolinfo a { color: var(--accent2); text-decoration: none; }
   .how { margin-top: 34px; }
   .how h2 { font-size: 22px; margin-bottom: 12px; }
   .how-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 11px; }
@@ -116,6 +119,7 @@
       <p id="v-summary"></p>
     </div>
     <div id="checks"></div>
+    <div class="poolinfo" id="poolinfo" style="display:none"></div>
   </section>
 
   <section class="how">
@@ -164,6 +168,14 @@
       v.className = 'verdict ' + data.verdict.level;
       $('v-title').textContent = (data.verdict.level === 'good' ? '🟢 ' : data.verdict.level === 'caution' ? '🟡 ' : '🔴 ') + data.verdict.title;
       $('v-summary').textContent = data.verdict.summary;
+      const mp = data.main_pool;
+      if (mp && mp.address) {
+        const created = mp.created_at ? new Date(mp.created_at).toISOString().slice(0, 10) : 'unknown date';
+        $('poolinfo').innerHTML = '<b>Main pool</b> (biggest by liquidity' + (mp.dex ? ', on ' + mp.dex : '') + '): ' + mp.address + ' · created ' + created + ' · <a href="https://www.geckoterminal.com/solana/pools/' + mp.address + '" target="_blank" rel="noopener">verify it yourself on GeckoTerminal</a>';
+        $('poolinfo').style.display = 'block';
+      } else {
+        $('poolinfo').style.display = 'none';
+      }
       $('checks').innerHTML = data.checks.map(c => `
         <div class="check ${c.status}">
           <div class="top"><span class="icon">${icons[c.status]}</span><span class="label">${c.label}</span><span class="value">${c.value}</span></div>
